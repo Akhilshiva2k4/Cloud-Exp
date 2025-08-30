@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Attendance System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, select { margin: 5px; padding: 5px; }
+    button { padding: 8px; margin-top: 10px; }
+    .result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h2>Student Attendance System (SaaS Demo)</h2>
+  <form id="attendanceForm">
+    <label>Student Name:</label><br>
+    <input type="text" id="name" required><br>
+
+    <label>Course:</label><br>
+    <input type="text" id="course" required><br>
+
+    <label>Classes Attended (Present):</label><br>
+    <input type="number" id="present" required><br>
+
+    <label>Classes Missed (Absent):</label><br>
+    <input type="number" id="absent" required><br>
+
+    <label>Total Classes Conducted:</label><br>
+    <input type="number" id="total" required><br>
+
+    <label>OD Requests (On Duty):</label><br>
+    <input type="number" id="od" value="0"><br>
+
+    <button type="button" onclick="calculateAttendance()">Calculate Attendance</button>
+  </form>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateAttendance() {
+      let name = document.getElementById("name").value;
+      let course = document.getElementById("course").value;
+      let present = parseInt(document.getElementById("present").value);
+      let absent = parseInt(document.getElementById("absent").value);
+      let total = parseInt(document.getElementById("total").value);
+      let od = parseInt(document.getElementById("od").value);
+
+      // Adjust present classes with OD requests
+      let effectivePresent = present + od;
+
+      // Attendance %
+      let attendancePercent = (effectivePresent / total) * 100;
+
+      // Grade logic
+      let grade;
+      if (attendancePercent >= 90) grade = "A";
+      else if (attendancePercent >= 75) grade = "B";
+      else grade = "C";
+
+      document.getElementById("result").innerHTML = `
+        <h3>Attendance Report</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Course:</b> ${course}</p>
+        <p><b>Present:</b> ${present}</p>
+        <p><b>Absent:</b> ${absent}</p>
+        <p><b>OD Requests:</b> ${od}</p>
+        <p><b>Total Classes:</b> ${total}</p>
+        <p><b>Attendance %:</b> ${attendancePercent.toFixed(2)}%</p>
+        <p><b>Grade:</b> ${grade}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
